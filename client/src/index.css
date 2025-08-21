@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 0%);
+  --muted: hsl(320, 10%, 95%);
+  --muted-foreground: hsl(320, 5%, 45%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 0%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 0%);
+  --border: hsl(320, 20%, 85%);
+  --input: hsl(320, 20%, 90%);
+  --primary: #8b7355; /* Earth brown/olive - matches donation button */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: #a0916b; /* Lighter earth brown - matches donation button */
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(24, 95%, 53%); /* #f97316 - Orange accent */
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(320, 45%, 31%);
+  --radius: 0.5rem;
+  
+  /* Alianza Brand Colors - Official 2025 Gala Theme */
+  --alianza-primary: #8b7355; /* Earth brown/olive - matches donation button */
+  --alianza-secondary: #a0916b; /* Lighter earth brown - matches donation button */
+  --alianza-tertiary: #f97316; /* Orange accent for energy */
+  --alianza-gold: #f59e0b; /* Gold for premium elements */
+  --alianza-brown: #8b7355; /* Earthy brown/taupe for sophistication */
+  --alianza-cream: #f5f1e8; /* Cream background complement */
+  --alianza-dark: #1f2937; /* Dark gray for text */
+  --alianza-light: #f8fafc; /* Light background */
+  --alianza-white: #ffffff; /* Pure white */
+  --alianza-gradient-primary: linear-gradient(135deg, #8b7355, #a0916b); /* Earth brown gradient - matches donation button */
+  --alianza-gradient-accent: linear-gradient(135deg, #f97316, #f59e0b); /* Accent gradient */
+  --alianza-gradient-earth: linear-gradient(135deg, #8b7355, #a0916b); /* Earth tones gradient */
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: #a0916b; /* Earth brown/olive - matches donation button (lighter for dark mode) */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: #8b7355; /* Earth brown - matches donation button */
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(24, 95%, 53%); /* #f97316 - Orange accent */
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Hide ElevenLabs branding text - Multiple approaches */
+elevenlabs-convai::part(powered-by),
+elevenlabs-convai [data-testid*="powered"],
+elevenlabs-convai [class*="powered"],
+elevenlabs-convai [class*="branding"],
+elevenlabs-convai .powered-by,
+elevenlabs-convai .branding,
+elevenlabs-convai div[class*="powered"],
+elevenlabs-convai span[class*="powered"],
+elevenlabs-convai p[class*="powered"],
+elevenlabs-convai a[class*="powered"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Global approach to catch any text containing "ElevenLabs" */
+* {
+  font-size: inherit;
+}
+
+*:has-text("Powered by ElevenLabs"),
+*:has-text("ElevenLabs Conversational AI"),
+*[title*="ElevenLabs"],
+*[alt*="ElevenLabs"] {
+  display: none !important;
+}
+
+/* Target iframe content if widget uses iframe */
+iframe[src*="elevenlabs"] {
+  pointer-events: auto !important;
+}
+
+/* Additional targeting for common widget patterns */
+[class*="eleven"],
+[id*="eleven"],
+[data-*="eleven"] {
+  font-family: inherit !important;
+}
+
+/* Try to target footer or bottom elements that might contain branding */
+elevenlabs-convai *:last-child,
+elevenlabs-convai footer {
+  display: block !important;
+}
+
+/* Premium Design Enhancements */
+@layer utilities {
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  
+  .glass-morphism-dark {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  
+  .premium-shadow {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+  
+  .premium-glow {
+    box-shadow: 0 0 0 1px rgba(139, 115, 85, 0.1), 0 4px 16px rgba(139, 115, 85, 0.15), 0 8px 32px rgba(139, 115, 85, 0.1);
+  }
+  
+  .premium-text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .elegant-border {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, rgba(139, 115, 85, 0.3), rgba(160, 145, 107, 0.3)) 1;
+  }
+  
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .scale-animation {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .scale-animation:hover {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Enhanced Typography */
+.luxury-heading {
+  background: linear-gradient(135deg, #8b7355, #a0916b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Premium Button Styles */
+.premium-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.premium-button:hover::before {
+  left: 100%;
+}
+
+elevenlabs-convai [class*="footer"],
+elevenlabs-convai [class*="bottom"] {
+  display: block !important;
+}
+
+/* Hide any element containing specific text patterns */
+elevenlabs-convai *:contains("Powered by"),
+elevenlabs-convai *:contains("ElevenLabs") {
+  display: none !important;
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+  }
+  
+  /* Alianza 2025 Gala Theme Utilities */
+  .bg-alianza-gradient {
+    background: var(--alianza-gradient-primary);
+  }
+  
+  .bg-alianza-accent-gradient {
+    background: var(--alianza-gradient-accent);
+  }
+  
+  .text-alianza-primary {
+    color: var(--alianza-primary);
+  }
+  
+  .text-alianza-gold {
+    color: var(--alianza-gold);
+  }
+  
+  .border-alianza-primary {
+    border-color: var(--alianza-primary);
+  }
+  
+  .text-alianza-brown {
+    color: var(--alianza-brown);
+  }
+  
+  .bg-alianza-cream {
+    background-color: var(--alianza-cream);
+  }
+  
+  .bg-alianza-earth-gradient {
+    background: var(--alianza-gradient-earth);
+  }
+  
+  .border-alianza-brown {
+    border-color: var(--alianza-brown);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,103 @@
+Make Express listen on the deployment port
+
+In your server entry (e.g., src/server/index.ts or server/index.js):
+
+import http from "http";
+import app from "./app"; // your Express app
+
+const PORT = Number(process.env.PORT) || 5000; // dev falls back to 5000
+const HOST = "0.0.0.0"; // important for Replit
+
+const server = http.createServer(app);
+server.listen(PORT, HOST, () => {
+  console.log(`Server listening on http://${HOST}:${PORT}`);
+});
+
+
+Key: Replit sets PORT for deployments. Using process.env.PORT avoids the conflict.
+
+2) Separate dev vs. prod commands
+
+In package.json, split your scripts so the deploy only runs the server (no dev tools like Vite dev, ts-node-dev, or nodemon):
+
+{
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "cross-env NODE_ENV=development ts-node-dev --respawn --transpile-only src/server/index.ts",
+    "dev:client": "vite",
+
+    "build": "rimraf dist && tsc -p tsconfig.server.json && vite build",
+    "start:prod": "node dist/server/index.js"
+  }
+}
+
+
+Notes:
+
+build compiles your server to dist/server/index.js and your React app to dist/client (adjust paths to your project).
+
+start:prod runs just the compiled server. No dev server, so no port clash.
+
+3) Serve your React build in production
+
+In your Express app (only for production):
+
+import path from "path";
+import express from "express";
+
+const app = express();
+
+// API routes first...
+// app.use("/api", apiRouter);
+
+// Static assets (production only)
+if (process.env.NODE_ENV === "production") {
+  const clientDist = path.join(__dirname, "../client"); // adjust to where vite outputs
+  app.use(express.static(clientDist));
+  app.get("*", (_, res) => {
+    res.sendFile(path.join(clientDist, "index.html"));
+  });
+}
+
+export default app;
+
+
+Make sure Vite outputs to a path your server can find, e.g., in vite.config.ts:
+
+export default defineConfig({
+  build: { outDir: "dist/client" }
+});
+
+4) Use a proxy for local development (keeps ports separate)
+
+In vite.config.ts, proxy /api to your dev server (5000):
+
+server: {
+  port: 5173,
+  proxy: {
+    "/api": "http://localhost:5000"
+  }
+}
+
+
+During dev:
+
+React runs on 5173
+
+API runs on 5000
+During deploy:
+
+Only Express runs on process.env.PORT (no dev server).
+
+5) Replit deployment commands
+
+Set these in Replit Deployments (or .replit/replit.yaml if you use them):
+
+Build command
+
+npm ci && npm run build
+
+
+Run (Start) command
+
+NODE_ENV=production npm run start:prod
